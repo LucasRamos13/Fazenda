@@ -35,7 +35,7 @@ public class DaoProducao {
         }
     }
        public static boolean alterar(Producao objeto) {
-        String sql = "UPDATE Producao_leite SET turno = ?, data = ?, total = ?, obs = ?, cod_pessoa, cod_vaca WHERE codigo=?";
+        String sql = "UPDATE Producao_leite SET turno = ?, data = ?, total = ?, obs = ?, cod_pessoa = ?, cod_vaca = ? WHERE codigo=?";
         try {
             PreparedStatement ps = conexao.Conexao.getConexao().prepareStatement(sql);
             ps.setInt(1, objeto.getTurno());
