@@ -5,6 +5,7 @@
  */
 package controlador;
 import dao.DaoLactacao;
+import dao.DaoVaca;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
@@ -13,8 +14,10 @@ import tela.manutencao.ManutencaoLactacao;
 import java.util.List;
 
 import java.util.Vector;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+import modelo.Vaca;
 /**
  *
  * @author Avell
@@ -23,8 +26,10 @@ public class ControladorLactacao {
         public static void inserir(ManutencaoLactacao man){
         Lactacao objeto = new Lactacao();
         objeto.setInicio(LocalDate.parse(man.jtfInicio.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-         objeto.setFim(LocalDate.parse(man.jtfFim.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-        objeto.setVaca((Integer) man.comVaca.getSelectedItem());
+        objeto.setFim(LocalDate.parse(man.jtfFim.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        objeto.setVaca((Vaca) man.comVaca.getSelectedItem());
+        objeto.setObservacao(man.jtfObservacao.getText());
+
         
         boolean resultado = DaoLactacao.inserir(objeto);
         if (resultado) {
@@ -43,7 +48,8 @@ man.dispose();//fechar a tela da manutenção
         objeto.setCodigo(Integer.parseInt(man.jtfCodigo.getText()));
         objeto.setInicio(LocalDate.parse(man.jtfInicio.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
          objeto.setFim(LocalDate.parse(man.jtfFim.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-        objeto.setVaca((Integer) man.comVaca.getSelectedItem());
+        objeto.setVaca((Vaca) man.comVaca.getSelectedItem());
+        objeto.setObservacao(man.jtfObservacao.getText());
 
         
         boolean resultado = DaoLactacao.alterar(objeto);
@@ -107,4 +113,8 @@ man.dispose();//fechar a tela da manutenção
         man.btnAdicionar.setEnabled(false); //desabilitando o botão adicionar
     }
      
+     public static void atualizaComboVaca(ManutencaoLactacao man) {
+        DefaultComboBoxModel defaultComboBoxModel = new DefaultComboBoxModel(DaoVaca.consultar().toArray());
+        man.comVaca.setModel(defaultComboBoxModel);
+}
 }
